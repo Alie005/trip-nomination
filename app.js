@@ -4,6 +4,7 @@
 
   document.querySelectorAll('[data-tab]').forEach(function (b) {
     b.onclick = function () {
+      if (b.disabled) return;
       document.querySelectorAll('[data-tab]').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
       document.querySelectorAll('section').forEach(function (s) { s.classList.toggle('on', s.id === b.dataset.tab); });
     };
@@ -69,7 +70,7 @@
       run = 'You have already voted, so you cannot run.';
       vote = 'Your vote is recorded. Each email can vote once and votes cannot be changed.';
     } else if (c.isExcluded) {
-      run = 'Your role is not eligible to run. Only support roles can be nominated; sales consultants and service colleagues cannot.';
+      run = 'Your role is not eligible to run. Sales consultants, Technicians, Credit controllers, Team Leaders, Directors, Managers, Customer Retention Consultants, and Quality Assurance Consultants are not allowed to run.';
     }
     gate('run', run); gate('vote', vote);
   }
