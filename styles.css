@@ -23,9 +23,9 @@ nav .wrap{display:flex;gap:10px;overflow:visible;padding:6px 18px}
 nav button{font:inherit;font-weight:800;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;min-height:44px;
   padding:8px 18px;border:2px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .1s,box-shadow .1s}
 nav button[aria-selected=true]{background:var(--gold);box-shadow:none}
-nav button[data-tab=vote]{position:relative;z-index:1;transform-origin:center}
-nav button[data-tab=vote][aria-selected=false]{animation:register-pulse 2s ease-in-out infinite}
-nav button[data-tab=vote][aria-selected=true]{animation:none;transform:scale(1)}
+nav button[data-tab=run]{position:relative;z-index:1;transform-origin:center}
+nav button[data-tab=run][aria-selected=false]{animation:register-pulse 2s ease-in-out infinite}
+nav button[data-tab=run][aria-selected=true]{animation:none;transform:scale(1)}
 nav button:disabled{background:#e6d3d5;color:#8d7074;border-style:dashed;box-shadow:none;cursor:not-allowed;pointer-events:none}
 .vote-status{color:var(--muted);font-weight:800;white-space:nowrap;align-self:center}
 

@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
   var C = window.CONFIG, token = null, nominees = [];
   var $ = function (id) { return document.getElementById(id); };
 
@@ -45,7 +45,7 @@
   });
 
   function load() {
-    $('who-text').textContent = 'Signing you in…';
+    $('who-text').textContent = 'Signing you inâ€¦';
     api('getContext').then(function (c) {
       if (!c.ok) return signedOut(c.message);
       apply(c.data);
@@ -115,7 +115,7 @@
   target.addEventListener('blur', function () { setTimeout(function () { if (!box.contains(document.activeElement)) hide(); }, 150); });
 
   function send(btn, msgId, action, payload) {
-    btn.disabled = true; show(msgId, true, 'Sending…');
+    btn.disabled = true; show(msgId, true, 'Sendingâ€¦');
     api(action, payload).then(function (r) {
       show(msgId, r.ok, r.message); btn.disabled = false;
       if (r.ok) load();
