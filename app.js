@@ -105,7 +105,7 @@
     }
     nominees.forEach(function (n, i) {
       var tr = document.createElement('tr');
-      tr.innerHTML = '<td>' + (i + 1) + '</td><td>' + n.name + '</td><td>' + n.dept + '</td><td>' + n.votes + '</td>';
+      tr.innerHTML = '<td>' + (i + 1) + '</td><td>' + n.name + '</td><td>' + n.email + '</td><td>' + n.votes + '</td>';
       body.appendChild(tr);
     });
     summary.textContent = 'Total votes cast: ' + (d.totalVotes || 0);
