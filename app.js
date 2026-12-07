@@ -88,6 +88,7 @@
 
   function renderResults(d) {
     var body = $('results-body'), winnerEl = $('winner'), summary = $('results-summary');
+    $('results-content').hidden = false;
     body.innerHTML = '';
     var nominees = d.nominees || [];
     if (!nominees.length) {
