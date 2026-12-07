@@ -27,7 +27,7 @@ function doPost(e) {
 function setup() {
   const ss = SpreadsheetApp.getActive();
   const defs = {
-    Nominees: ['Timestamp', 'Department', 'Name', 'Email'],
+    Nominees: ['Timestamp', 'Department', 'Name', 'Email', 'Votes'],
     Voters: ['Timestamp', 'Name', 'Email', 'Voted For'],
     Excluded: ['Email', 'Name', 'Role']
   };
@@ -101,12 +101,9 @@ function submitVote_(email, d) {
 }
 
 function results_() {
-  const nominees = rows_('Nominees').map(r => ({ dept: r[1], name: r[2], email: norm_(r[3]) }));
+  const nominees = rows_('Nominees').map(r => ({ dept: r[1], name: r[2], email: norm_(r[3]), votes: Number(r[4]) || 0 }));
   const votes = rows_('Voters').map(r => ({ voter: norm_(r[2]), target: norm_(r[3]) }));
-  const counts = {};
-  nominees.forEach(n => counts[n.email] = 0);
-  votes.forEach(v => { if (counts[v.target] !== undefined) counts[v.target]++; });
-  const sorted = nominees.map(n => ({ ...n, votes: counts[n.email] })).sort((a, b) => b.votes - a.votes);
+  const sorted = nominees.sort((a, b) => b.votes - a.votes);
   const winner = sorted[0] || null;
   return { nominees: sorted, winner: winner, totalVotes: votes.length };
 }
