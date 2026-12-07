@@ -23,7 +23,7 @@
   function signedOut(msg) {
     token = null;
     $('signin').hidden = false;
-    $('who-text').textContent = msg || 'Sign in with your work account to run or vote.';
+    $('who-text').textContent = msg || 'Sign in with your work account to run, vote or view results.';
     gate('run', 'Sign in with your work account to enter the nomination.');
     gate('vote', 'Sign in with your work account to vote.');
   }
