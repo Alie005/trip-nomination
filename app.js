@@ -138,7 +138,7 @@
     box.hidden = false; target.setAttribute('aria-expanded', 'true');
   }
   function hide() { box.hidden = true; target.setAttribute('aria-expanded', 'false'); }
-  function pick(n) { target.value = n.email; hide(); }
+  function pick(n) { target.value = n.email; $('vote-go').disabled = false; hide(); }
 
   target.addEventListener('focus', render);
   target.addEventListener('input', render);
