@@ -18,6 +18,7 @@
   <button role="tab" aria-selected="true" data-tab="rules">Rules</button>
   <button role="tab" aria-selected="false" data-tab="run" disabled aria-disabled="true">Register to Run</button>
   <button role="tab" aria-selected="false" data-tab="vote">Vote</button>
+  <button role="tab" aria-selected="false" data-tab="results">Results</button>
   <span class="vote-status">Voting is now Open..</span>
 </div></nav>
 
@@ -70,6 +71,19 @@
       <div class="hint" id="count"></div>
       <button class="go" id="vote-go" disabled>Cast vote</button>
       <div class="msg" id="vote-msg" role="status"></div>
+    </div>
+  </div></section>
+
+  <section id="results"><div class="card">
+    <h2>Results</h2>
+    <div class="reason" id="results-reason" hidden></div>
+    <div id="results-content" hidden>
+      <div id="winner" class="winner" hidden></div>
+      <table id="results-table">
+        <thead><tr><th>Rank</th><th>Nominee</th><th>Department</th><th>Votes</th></tr></thead>
+        <tbody id="results-body"></tbody>
+      </table>
+      <p id="results-summary" class="hint"></p>
     </div>
   </div></section>
 </div></main>

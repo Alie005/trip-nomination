@@ -7,6 +7,7 @@
       if (b.disabled) return;
       document.querySelectorAll('[data-tab]').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
       document.querySelectorAll('section').forEach(function (s) { s.classList.toggle('on', s.id === b.dataset.tab); });
+      if (b.dataset.tab === 'results') loadResults();
     };
   });
 
@@ -73,6 +74,46 @@
       run = 'Your role is not eligible to run. Sales consultants, Technicians, Credit controllers, Team Leaders, Directors, Managers, Customer Retention Consultants, and Quality Assurance Consultants are not allowed to run.';
     }
     gate('run', run); gate('vote', vote);
+    document.querySelector('[data-tab="results"]').disabled = false;
+    document.querySelector('[data-tab="results"]').removeAttribute('aria-disabled');
+    loadResults();
+  }
+
+  function loadResults() {
+    api('getResults').then(function (r) {
+      if (!r.ok) return;
+      renderResults(r.data);
+    }).catch(function (e) { console.error(e); });
+  }
+
+  function renderResults(d) {
+    var body = $('results-body'), winnerEl = $('winner'), summary = $('results-summary');
+    body.innerHTML = '';
+    var nominees = d.nominees || [];
+    if (!nominees.length) {
+      winnerEl.hidden = true;
+      summary.textContent = 'No nominees yet.';
+      return;
+    }
+    var winner = d.winner;
+    if (winner && winner.votes > 0) {
+      winnerEl.hidden = false;
+      winnerEl.textContent = 'Winner: ' + winner.name + ' (' + winner.dept + ') — ' + winner.votes + ' vote' + (winner.votes === 1 ? '' : 's');
+    } else {
+      winnerEl.hidden = true;
+    }
+    nominees.forEach(function (n, i) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + (i + 1) + '</td><td>' + n.name + '</td><td>' + n.dept + '</td><td>' + n.votes + '</td>';
+      body.appendChild(tr);
+    });
+    summary.textContent = 'Total votes cast: ' + (d.totalVotes || 0);
+  }
+
+  function gateResults(reason) {
+    $('results-reason').textContent = reason || '';
+    $('results-reason').hidden = !reason;
+    $('results-content').hidden = !!reason;
   }
 
   /* ---- Nominee suggestions (textContent only, so names can never inject HTML) ---- */

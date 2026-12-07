@@ -90,4 +90,10 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap}
 .doc ul{padding-left:20px}.doc li{margin-bottom:6px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 [hidden]{display:none!important}
-.reason{padding:14px 16px;background:var(--tint);border:2px dashed var(--red);border-radius:10px;font-weight:600;color:var(--red-d)}
+/* Results */
+#results-table{width:100%;border-collapse:collapse;margin-top:10px}
+#results-table th,#results-table td{border:2px solid var(--ink);padding:10px 12px;text-align:left}
+#results-table th{background:var(--tint);color:var(--red-d);font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+#results-table tr:nth-child(odd){background:var(--paper)}
+#results-table td:first-child{font-weight:800;color:var(--red-d);width:60px}
+.winner{background:var(--gold);border:2px solid var(--ink);border-radius:var(--r);padding:16px 18px;margin-bottom:16px;font-weight:800;color:var(--ink);text-transform:uppercase;letter-spacing:.06em;box-shadow:var(--shadow)}

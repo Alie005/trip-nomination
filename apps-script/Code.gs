@@ -17,6 +17,7 @@ function doPost(e) {
     if (req.action === 'getContext') return json_({ ok: true, data: state_(email, user.name) });
     if (req.action === 'submitNomination') return json_(submitNomination_(email, req));
     if (req.action === 'submitVote') return json_(submitVote_(email, req));
+    if (req.action === 'getResults') return json_({ ok: true, data: results_() });
     return json_({ ok: false, message: 'Unknown action.' });
   } catch (err) {
     return json_({ ok: false, message: 'Request failed.' });
@@ -97,4 +98,15 @@ function submitVote_(email, d) {
     SpreadsheetApp.getActive().getSheetByName('Voters').appendRow([new Date(), name, email, target]);
     return { ok: true, message: 'Vote recorded. Thank you.' };
   } finally { lock.releaseLock(); }
+}
+
+function results_() {
+  const nominees = rows_('Nominees').map(r => ({ dept: r[1], name: r[2], email: norm_(r[3]) }));
+  const votes = rows_('Voters').map(r => ({ voter: norm_(r[2]), target: norm_(r[3]) }));
+  const counts = {};
+  nominees.forEach(n => counts[n.email] = 0);
+  votes.forEach(v => { if (counts[v.target] !== undefined) counts[v.target]++; });
+  const sorted = nominees.map(n => ({ ...n, votes: counts[n.email] })).sort((a, b) => b.votes - a.votes);
+  const winner = sorted[0] || null;
+  return { nominees: sorted, winner: winner, totalVotes: votes.length };
 }
